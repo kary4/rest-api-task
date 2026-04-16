@@ -3,13 +3,13 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Todo;
+use App\Models\Task;
 
-class TodoSeeder extends Seeder
+class TaskSeeder extends Seeder
 {
     public function run(): void
     {
-        Todo::insert([
+        Task::insert([
             [
                 'title' => 'Купить молоко',
                 'text' => null,
