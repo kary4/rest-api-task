@@ -54,8 +54,11 @@
                 <div class="bg-white dark:bg-[#161615] shadow-sm rounded-xl p-8 w-full">
                     <h1 class="text-2xl font-semibold text-gray-900 dark:text-[#EDEDEC] mb-6">Todo</h1>
                     <ul class="flex flex-col">
-                        <li class="flex items-center justify-between py-4 border-b border-gray-100 dark:border-[#3E3E3A]">
-                            <span class="text-base text-gray-800 dark:text-[#EDEDEC]">Buy groceries</span>
+                        @forelse($todos as $todo)
+                        <li class="flex items-center justify-between py-4 {{ !$loop->last ? 'border-b border-gray-100 dark:border-[#3E3E3A]' : '' }}">
+                            <span class="text-base {{ $todo->is_completed ? 'line-through text-gray-400' : 'text-gray-800 dark:text-[#EDEDEC]' }}">
+                                {{ $todo->title }}
+                            </span>
                             <div class="flex items-center gap-4">
                                 <button class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition p-1">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -65,28 +68,9 @@
                                 </button>
                             </div>
                         </li>
-                        <li class="flex items-center justify-between py-4 border-b border-gray-100 dark:border-[#3E3E3A]">
-                            <span class="text-base text-gray-800 dark:text-[#EDEDEC]">Read a book</span>
-                            <div class="flex items-center gap-4">
-                                <button class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                </button>
-                                <button class="text-gray-400 hover:text-red-500 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                                </button>
-                            </div>
-                        </li>
-                        <li class="flex items-center justify-between py-4">
-                            <span class="text-base text-gray-800 dark:text-[#EDEDEC]">Go for a walk</span>
-                            <div class="flex items-center gap-4">
-                                <button class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                </button>
-                                <button class="text-gray-400 hover:text-red-500 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                                </button>
-                            </div>
-                        </li>
+                        @empty
+                        <li class="py-4 text-gray-400 text-center">Задач нет</li>
+                        @endforelse
                     </ul>
                 </div>
             </main>
