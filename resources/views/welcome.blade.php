@@ -20,58 +20,11 @@
         @endif
     </head>
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
-        <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
-            @if (Route::has('login'))
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
-                        <a
-                            href="{{ url('/dashboard') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            Dashboard
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
-                        </a>
-
-                        @if (Route::has('register'))
-                            <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
-                            </a>
-                        @endif
-                    @endauth
-                </nav>
-            @endif
-        </header>
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex w-full max-w-[800px] flex-col">
                 <div class="bg-white dark:bg-[#161615] shadow-sm rounded-xl p-8 w-full">
-                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-[#EDEDEC] mb-6">Todo</h1>
-                    <ul class="flex flex-col">
-                        @forelse($todos as $todo)
-                        <li class="flex items-center justify-between py-4 {{ !$loop->last ? 'border-b border-gray-100 dark:border-[#3E3E3A]' : '' }}">
-                            <span class="text-base {{ $todo->is_completed ? 'line-through text-gray-400' : 'text-gray-800 dark:text-[#EDEDEC]' }}">
-                                {{ $todo->title }}
-                            </span>
-                            <div class="flex items-center gap-4">
-                                <button class="text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                                </button>
-                                <button class="text-gray-400 hover:text-red-500 transition p-1">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-                                </button>
-                            </div>
-                        </li>
-                        @empty
-                        <li class="py-4 text-gray-400 text-center">Задач нет</li>
-                        @endforelse
-                    </ul>
+                    <h1 class="text-2xl font-semibold text-gray-900 dark:text-[#EDEDEC] mb-6">Задачи</h1>
+                    <ul id="tasks-list" class="flex flex-col"></ul>
                 </div>
             </main>
         </div>
@@ -79,5 +32,21 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+        <script>
+            fetch('/api/tasks')
+                .then(res => res.json())
+                .then(tasks => {
+                    const list = document.getElementById('tasks-list');
+                    tasks.forEach(task => {
+                        list.innerHTML += `
+                  <li class="flex items-center justify-between py-4 border-b border-gray-100">
+                      <span class="${task.status ? 'line-through text-gray-400' :
+                            'text-gray-800'}">
+                          ${task.title}
+                      </span>
+              `;
+                    });
+                });
+        </script>
     </body>
 </html>

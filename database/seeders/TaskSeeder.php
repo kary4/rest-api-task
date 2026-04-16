@@ -12,22 +12,22 @@ class TaskSeeder extends Seeder
         Task::insert([
             [
                 'title' => 'Купить молоко',
-                'text' => null,
-                'is_completed' => false,
+                'description' => null,
+                'status' => false,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'title' => 'Ответить на письмо',
-                'text' => null,
-                'is_completed' => true,
+                'description' => null,
+                'status' => true,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
             [
                 'title' => 'Записаться к врачу',
-                'text' => null,
-                'is_completed' => false,
+                'description' => null,
+                'status' => false,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

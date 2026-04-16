@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
-    protected $fillable = ['title', 'text', 'is_completed'];
+    protected $fillable = ['title', 'description', 'status'];
 }
